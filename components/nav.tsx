@@ -11,6 +11,7 @@ const SECTIONS: { label: string; items: { href: string; label: string }[] }[] = 
       { href: "/focus", label: "Focus — 3 priorités" },
       { href: "/follow-ups", label: "Relances & alertes" },
       { href: "/documents", label: "Documents" },
+      { href: "/guide", label: "Mode d'emploi" },
     ],
   },
   {
@@ -19,6 +20,16 @@ const SECTIONS: { label: string; items: { href: string; label: string }[] }[] = 
       { href: "/quick-sales", label: "Quick Sales" },
       { href: "/quotes/new", label: "Nouveau devis" },
       { href: "/buy-opportunities", label: "Que dois-je acheter ?" },
+      { href: "/listings", label: "Listings" },
+    ],
+  },
+  {
+    label: "Réussir",
+    items: [
+      { href: "/europe", label: "Europe — marché" },
+      { href: "/leviers", label: "30 leviers" },
+      { href: "/entrepot", label: "Entrepôt" },
+      { href: "/plans", label: "Court et long terme" },
     ],
   },
   {
@@ -27,6 +38,7 @@ const SECTIONS: { label: string; items: { href: string; label: string }[] }[] = 
       { href: "/suppliers", label: "Fournisseurs" },
       { href: "/buyers", label: "Acheteurs" },
       { href: "/contacts", label: "Contacts" },
+      { href: "/metaux", label: "Métaux" },
       { href: "/search", label: "Recherche" },
     ],
   },
@@ -53,9 +65,10 @@ const PORTAL_SECTIONS: { label: string; items: { href: string; label: string }[]
 
 const MOBILE: { href: string; label: string }[] = [
   { href: "/ceo", label: "Today" },
-  { href: "/focus", label: "Deals" },
-  { href: "/contacts", label: "Contacts" },
+  { href: "/europe", label: "Europe" },
+  { href: "/entrepot", label: "Entrepôt" },
   { href: "/quotes/new", label: "Devis" },
+  { href: "/guide", label: "Guide" },
 ];
 
 const PORTAL_MOBILE: { href: string; label: string }[] = [
@@ -66,7 +79,6 @@ const PORTAL_MOBILE: { href: string; label: string }[] = [
 
 export function Sidebar({ internal = true }: { internal?: boolean }) {
   const pathname = usePathname();
-  if (pathname === "/login") return null;
   const sections = internal ? SECTIONS : PORTAL_SECTIONS;
   const home = internal ? "/ceo" : "/portal";
   return (
@@ -75,16 +87,12 @@ export function Sidebar({ internal = true }: { internal?: boolean }) {
         <div className="text-lg font-bold tracking-tight">
           EN CUIVRE <span style={{ color: "var(--copper-light)" }}>OS</span>
         </div>
-        <div className="text-xs muted">
-          {internal ? "Le système se souvient. Le PDG décide." : "Portail contrepartie"}
-        </div>
+        <div className="text-xs muted">Accès ouvert. Le PDG décide.</div>
       </Link>
       <nav className="space-y-5">
         {sections.map((section) => (
           <div key={section.label}>
-            <div className="mb-1 text-xs font-semibold uppercase tracking-wide muted">
-              {section.label}
-            </div>
+            <div className="mb-1 text-xs font-semibold uppercase tracking-wide muted">{section.label}</div>
             <ul className="space-y-0.5">
               {section.items.map((item) => {
                 const active = pathname === item.href;
@@ -113,7 +121,6 @@ export function Sidebar({ internal = true }: { internal?: boolean }) {
 
 export function MobileBar({ internal = true }: { internal?: boolean }) {
   const pathname = usePathname();
-  if (pathname === "/login") return null;
   const items = internal ? MOBILE : PORTAL_MOBILE;
   return (
     <nav
